@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlowAI — Automate your work with AI-powered workflows, team collaboration, and smart analytics. Start free today." />
+  <meta name="keywords" content="AI automation, workflow automation, SaaS, team collaboration, analytics, FlowAI" />
+  <meta name="author" content="FlowAI Inc." />
+  <meta property="og:title" content="FlowAI — Automate Your Work With AI" />
+  <meta property="og:description" content="FlowAI helps teams automate repetitive tasks, collaborate smarter, and unlock insights — all in one platform." />
+  <meta property="og:type" content="website" />
+  <title>FlowAI — Automate Your Work With AI</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    * { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Syne', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    .hero-bg {
+      background-color: #06090f;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 20% 20%, rgba(52,211,153,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(99,102,241,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 60% 10%, rgba(16,185,129,0.1) 0%, transparent 50%);
+    }
+    .dark-section {
+      background-color: #06090f;
+    }
+    .glow-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .glow-card:hover {
+      border-color: rgba(52,211,153,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(52,211,153,0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #34d399 0%, #6ee7b7 40%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 4px 24px rgba(16,185,129,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(16,185,129,0.5);
+      opacity: 0.93;
+    }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: rgba(52,211,153,0.6);
+      background: rgba(52,211,153,0.07);
+      transform: translateY(-2px);
+    }
+    .nav-blur {
+      background: rgba(6,9,15,0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .popular-card {
+      background: linear-gradient(160deg, rgba(52,211,153,0.1) 0%, rgba(99,102,241,0.07) 100%);
+      border: 1px solid rgba(52,211,153,0.3);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    #mobile-menu { transition: max-height 0.35s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(52,211,153,0.5);
+      box-shadow: 0 0 0 3px rgba(52,211,153,0.1);
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+    .trust-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.2s;
+    }
+    .trust-pill:hover { background: rgba(255,255,255,0.07); }
+    .testimonial-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #06090f; }
+    ::-webkit-scrollbar-thumb { background: #1a2535; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-[#06090f] text-white antialiased">
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-blur">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16" aria-label="Main navigation">
+      <a href="#" class="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">F</span>
+        <span>Flow<span class="gradient-text">AI</span></span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm text-white/60 font-medium">
+        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+        <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+        <li><a href="#testimonials" class="hover:text-white transition-colors">Reviews</a></li>
+        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#pricing" class="text-sm text-white/60 hover:text-white transition-colors px-4 py-2">Log in</a>
+        <a href="#contact" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-xl text-white">Start Free Trial</a>
+      </div>
+      <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors">
+        <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="md:hidden px-6 pb-4 border-t border-white/5">
+      <ul class="flex flex-col gap-1 pt-4 text-sm text-white/70">
+        <li><a href="#features" class="block py-2 hover:text-white transition-colors">Features</a></li>
+        <li><a href="#how-it-works" class="block py-2 hover:text-white transition-colors">How It Works</a></li>
+        <li><a href="#pricing" class="block py-2 hover:text-white transition-colors">Pricing</a></li>
+        <li><a href="#testimonials" class="block py-2 hover:text-white transition-colors">Reviews</a></li>
+        <li><a href="#contact" class="block py-2 hover:text-white transition-colors">Contact</a></li>
+      </ul>
+      <div class="mt-4 flex flex-col gap-2">
+        <a href="#pricing" class="btn-outline text-sm font-semibold px-5 py-2.5 rounded-xl text-white text-center">Log in</a>
+        <a href="#contact" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-xl text-white text-center">Start Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1. HERO
+    ============================================================ -->
+    <section class="hero-bg relative min-h-screen flex items-center pt-16 overflow-hidden" aria-label="Hero">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-28 text-center relative z-10 w-full">
+        <div class="fade-up inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-1.5 text-xs font-medium text-emerald-400 mb-8">
+          <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+          Now in public beta — free for 14 days
+        </div>
+
+        <h1 class="font-display fade-up delay-1 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight tracking-tight mb-6 max-w-5xl mx-auto">
+          Automate Your Work<br />
+          <span class="gradient-text">With AI</span>
+        </h1>
+
+        <p class="fade-up delay-2 text-lg sm:text-xl text-white/55 max-w-2xl mx-auto mb-10 leading-relaxed">
+          FlowAI connects your tools, automates your workflows, and surfaces the insights your team needs — so you can focus on work that actually matters.
+        </p>
+
+        <div class="fade-up delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="btn-primary font-semibold px-8 py-4 rounded-2xl text-white text-base w-full sm:w-auto">
+            Start Free Trial →
+          </a>
+          <a href="#demo" class="btn-outline font-semibold px-8 py-4 rounded-2xl text-white/80 text-base flex items-center gap-2 w-full sm:w-auto justify-center">
+            <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            </span>
+            Watch Demo
+          </a>
+        </div>
+
+        <div class="fade-up delay-4 mt-16 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12 text-white/40 text-sm">
+          <div class="text-center">
+            <span class="block font-display text-3xl font-bold text-white">12k+</span>
+            Teams using FlowAI
+          </div>
+          <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+          <div class="text-center">
+            <span class="block font-display text-3xl font-bold text-white">98%</span>
+            Customer satisfaction
+          </div>
+          <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+          <div class="text-center">
+            <span class="block font-display text-3xl font-bold text-white">4.2M</span>
+            Tasks automated daily
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. TRUST
+    ============================================================ -->
+    <section class="dark-section py-16 border-t border-white/5" aria-label="Trusted by">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <p class="text-center text-xs uppercase tracking-widest text-white/30 font-medium mb-10">Trusted by fast-growing teams at</p>
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Nexora</div>
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Stratum.io</div>
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Pulsify</div>
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Vortex Labs</div>
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Arklight</div>
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Driftwave</div>
+          <div class="trust-pill px-6 py-3 rounded-xl font-display font-bold text-sm text-white/40 tracking-wide">Opalcore</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FEATURES
+    ============================================================ -->
+    <section id="features" class="dark-section py-28 border-t border-white/5" aria-label="Features">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold">Features</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">Everything your team needs</h2>
+          <p class="text-white/50 max-w-xl mx-auto">One platform to replace the chaos of disconnected tools. Built for speed, built for scale.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <article class="glow-card scroll-reveal rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold mb-2">AI Automation</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Let AI handle repetitive tasks across your entire stack — from emails to data entry, automatically and accurately.</p>
+          </article>
+
+          <article class="glow-card scroll-reveal rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold mb-2">Team Collaboration</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Real-time shared workspaces, comments, and smart notifications keep everyone aligned without the noise.</p>
+          </article>
+
+          <article class="glow-card scroll-reveal rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold mb-2">Smart Analytics</h3>
+            <p class="text-white/45 text-sm leading-relaxed">AI-powered dashboards that surface the metrics that matter, with predictive insights before problems arise.</p>
+          </article>
+
+          <article class="glow-card scroll-reveal rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+            </div>
+            <h3 class="font-display text-lg font-bold mb-2">Powerful Integrations</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Connect 200+ tools instantly — Slack, Notion, GitHub, Salesforce, and more. One click, zero friction.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. PRODUCT DEMO
+    ============================================================ -->
+    <section id="demo" class="dark-section py-28 border-t border-white/5" aria-label="Product demo">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold">Product</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">See FlowAI in action</h2>
+          <p class="text-white/50 max-w-xl mx-auto">A clean, powerful dashboard that gives you full visibility into every workflow — at a glance.</p>
+        </div>
+
+        <!-- Dashboard mockup -->
+        <div class="scroll-reveal rounded-3xl overflow-hidden shadow-2xl shadow-black/60 border border-white/[0.07]" style="background: linear-gradient(160deg, #0d1520 0%, #111827 100%);">
+          <!-- Browser chrome -->
+          <div class="flex items-center gap-2 px-5 py-4 border-b border-white/[0.06] bg-white/[0.02]">
+            <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+            <div class="flex-1 mx-4 bg-white/[0.05] rounded-md h-6 flex items-center px-3">
+              <span class="text-white/20 text-xs">app.flowai.com/dashboard</span>
+            </div>
+          </div>
+          <!-- Dashboard content -->
+          <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6" style="min-height: 380px;">
+            <!-- Sidebar -->
+            <div class="hidden lg:flex flex-col gap-2">
+              <div class="text-[10px] text-white/20 uppercase tracking-widest mb-2">Navigation</div>
+              <div class="h-9 bg-emerald-500/10 border border-emerald-500/20 rounded-lg flex items-center px-3 gap-2">
+                <div class="w-3 h-3 bg-emerald-400/60 rounded-sm"></div>
+                <div class="w-20 h-2 bg-emerald-400/40 rounded"></div>
+              </div>
+              <div class="h-9 bg-white/[0.03] rounded-lg flex items-center px-3 gap-2">
+                <div class="w-3 h-3 bg-white/10 rounded-sm"></div>
+                <div class="w-16 h-2 bg-white/10 rounded"></div>
+              </div>
+              <div class="h-9 bg-white/[0.03] rounded-lg flex items-center px-3 gap-2">
+                <div class="w-3 h-3 bg-white/10 rounded-sm"></div>
+                <div class="w-24 h-2 bg-white/10 rounded"></div>
+              </div>
+              <div class="h-9 bg-white/[0.03] rounded-lg flex items-center px-3 gap-2">
+                <div class="w-3 h-3 bg-white/10 rounded-sm"></div>
+                <div class="w-14 h-2 bg-white/10 rounded"></div>
+              </div>
+            </div>
+            <!-- Main -->
+            <div class="lg:col-span-3 flex flex-col gap-5">
+              <div class="grid grid-cols-3 gap-4">
+                <div class="bg-white/[0.04] rounded-2xl p-4 border border-white/[0.06]">
+                  <div class="text-xs text-white/30 mb-1">Tasks Automated</div>
+                  <div class="font-display text-2xl font-bold text-emerald-400">1,284</div>
+                  <div class="text-xs text-emerald-400/60 mt-1">↑ 12% this week</div>
+                </div>
+                <div class="bg-white/[0.04] rounded-2xl p-4 border border-white/[0.06]">
+                  <div class="text-xs text-white/30 mb-1">Time Saved</div>
+                  <div class="font-display text-2xl font-bold text-indigo-400">48h</div>
+                  <div class="text-xs text-indigo-400/60 mt-1">↑ 8% this week</div>
+                </div>
+                <div class="bg-white/[0.04] rounded-2xl p-4 border border-white/[0.06]">
+                  <div class="text-xs text-white/30 mb-1">Active Flows</div>
+                  <div class="font-display text-2xl font-bold text-amber-400">37</div>
+                  <div class="text-xs text-amber-400/60 mt-1">5 new today</div>
+                </div>
+              </div>
+              <div class="bg-white/[0.03] rounded-2xl p-5 border border-white/[0.05]">
+                <div class="text-xs text-white/30 mb-4">Weekly Automation Activity</div>
+                <div class="flex items-end gap-2 h-20">
+                  <div class="flex-1 bg-emerald-500/30 rounded-t" style="height:40%"></div>
+                  <div class="flex-1 bg-emerald-500/30 rounded-t" style="height:60%"></div>
+                  <div class="flex-1 bg-emerald-500/50 rounded-t" style="height:50%"></div>
+                  <div class="flex-1 bg-emerald-500/40 rounded-t" style="height:80%"></div>
+                  <div class="flex-1 bg-emerald-500/70 rounded-t" style="height:65%"></div>
+                  <div class="flex-1 bg-emerald-400 rounded-t" style="height:100%"></div>
+                  <div class="flex-1 bg-emerald-500/40 rounded-t" style="height:75%"></div>
+                </div>
+                <div class="flex justify-between mt-2">
+                  <span class="text-[10px] text-white/20">Mon</span><span class="text-[10px] text-white/20">Tue</span><span class="text-[10px] text-white/20">Wed</span><span class="text-[10px] text-white/20">Thu</span><span class="text-[10px] text-white/20">Fri</span><span class="text-[10px] text-white/20">Sat</span><span class="text-[10px] text-white/20">Sun</span>
+                </div>
+              </div>
+              <div class="bg-white/[0.03] rounded-2xl p-5 border border-white/[0.05]">
+                <div class="text-xs text-white/30 mb-4">Recent Automations</div>
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div><div class="flex-1 h-2 bg-white/10 rounded"></div><div class="w-12 h-2 bg-white/5 rounded shrink-0"></div></div>
+                  <div class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></div><div class="flex-1 h-2 bg-white/10 rounded w-3/4"></div><div class="w-12 h-2 bg-white/5 rounded shrink-0"></div></div>
+                  <div class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></div><div class="flex-1 h-2 bg-white/10 rounded"></div><div class="w-12 h-2 bg-white/5 rounded shrink-0"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. HOW IT WORKS
+    ============================================================ -->
+    <section id="how-it-works" class="dark-section py-28 border-t border-white/5" aria-label="How it works">
+      <div class="max-w-5xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold">Process</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">Up and running in minutes</h2>
+          <p class="text-white/50 max-w-xl mx-auto">No engineering team required. FlowAI is designed so anyone can automate anything.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="scroll-reveal text-center">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6 font-display text-emerald-400 text-xl font-bold">1</div>
+            <h3 class="font-display text-lg font-bold mb-3">Connect Your Tools</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Link your existing apps in one click. FlowAI supports 200+ integrations out of the box with no code needed.</p>
+          </div>
+          <div class="scroll-reveal text-center">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-6 font-display text-indigo-400 text-xl font-bold">2</div>
+            <h3 class="font-display text-lg font-bold mb-3">Build Your Flows</h3>
+            <p class="text-white/45 text-sm leading-relaxed">Use our visual drag-and-drop builder or describe what you need in plain English — AI does the rest instantly.</p>
+          </div>
+          <div class="scroll-reveal text-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto mb-6 font-display text-amber-400 text-xl font-bold">3</div>
+            <h3 class="font-display text-lg font-bold mb-3">Watch It Work</h3>
+            <p class="text-white/45 text-sm leading-relaxed">FlowAI runs your automations 24/7. Monitor everything in real time from your dashboard with live alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. PRICING
+    ============================================================ -->
+    <section id="pricing" class="dark-section py-28 border-t border-white/5" aria-label="Pricing">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold">Pricing</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">Simple, transparent pricing</h2>
+          <p class="text-white/50 max-w-xl mx-auto">No surprise fees. Cancel any time. Scale as you grow.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 items-start">
+
+          <!-- Starter -->
+          <article class="glow-card scroll-reveal rounded-2xl p-8">
+            <div class="mb-6">
+              <h3 class="font-display text-xl font-bold mb-1">Starter</h3>
+              <p class="text-white/40 text-sm">Perfect for individuals and small teams.</p>
+            </div>
+            <div class="mb-6">
+              <span class="font-display text-4xl font-bold">$0</span>
+              <span class="text-white/40 text-sm ml-1">/ month</span>
+            </div>
+            <a href="#contact" class="btn-outline block text-center font-semibold px-6 py-3 rounded-xl text-sm text-white/80 mb-8">Get Started Free</a>
+            <ul class="flex flex-col gap-3 text-sm text-white/55">
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Up to 5 active flows</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> 500 tasks / month</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> 10 integrations</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Community support</li>
+              <li class="flex items-center gap-2"><span class="text-white/20 shrink-0">✗</span> <span class="text-white/30">AI suggestions</span></li>
+              <li class="flex items-center gap-2"><span class="text-white/20 shrink-0">✗</span> <span class="text-white/30">Custom branding</span></li>
+            </ul>
+          </article>
+
+          <!-- Pro -->
+          <article class="popular-card scroll-reveal rounded-2xl p-8 relative">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+              <span class="bg-gradient-to-r from-emerald-500 to-emerald-400 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">Most Popular</span>
+            </div>
+            <div class="mb-6">
+              <h3 class="font-display text-xl font-bold mb-1">Pro</h3>
+              <p class="text-white/40 text-sm">For growing teams who move fast.</p>
+            </div>
+            <div class="mb-6">
+              <span class="font-display text-4xl font-bold">$49</span>
+              <span class="text-white/40 text-sm ml-1">/ month</span>
+            </div>
+            <a href="#contact" class="btn-primary block text-center font-semibold px-6 py-3 rounded-xl text-sm text-white mb-8">Start Free Trial</a>
+            <ul class="flex flex-col gap-3 text-sm text-white/55">
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Unlimited flows</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> 50,000 tasks / month</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> All 200+ integrations</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Priority email support</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> AI suggestions</li>
+              <li class="flex items-center gap-2"><span class="text-white/20 shrink-0">✗</span> <span class="text-white/30">Custom branding</span></li>
+            </ul>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="glow-card scroll-reveal rounded-2xl p-8">
+            <div class="mb-6">
+              <h3 class="font-display text-xl font-bold mb-1">Enterprise</h3>
+              <p class="text-white/40 text-sm">For large organizations with custom needs.</p>
+            </div>
+            <div class="mb-6">
+              <span class="font-display text-4xl font-bold">Custom</span>
+            </div>
+            <a href="#contact" class="btn-outline block text-center font-semibold px-6 py-3 rounded-xl text-sm text-white/80 mb-8">Talk to Sales</a>
+            <ul class="flex flex-col gap-3 text-sm text-white/55">
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Everything in Pro</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Unlimited tasks</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> SSO & advanced security</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Dedicated account manager</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> AI suggestions</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 shrink-0">✓</span> Custom branding & SLA</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. TESTIMONIALS
+    ============================================================ -->
+    <section id="testimonials" class="dark-section py-28 border-t border-white/5" aria-label="Testimonials">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold">Testimonials</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">Loved by teams worldwide</h2>
+          <p class="text-white/50 max-w-xl mx-auto">Don't take our word for it — here's what our customers have to say.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <article class="testimonial-card scroll-reveal rounded-2xl p-7">
+            <div class="flex gap-0.5 mb-5 text-amber-400 text-sm">★★★★★</div>
+            <blockquote class="text-white/65 text-sm leading-relaxed mb-6">
+              "FlowAI cut our onboarding time by 60%. We automated the whole Slack + Notion + email sequence in under an hour. Genuinely magic."
+            </blockquote>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/20 flex items-center justify-center font-display font-bold text-emerald-400 text-sm shrink-0">JL</div>
+              <div>
+                <div class="font-semibold text-sm">Jordan Lee</div>
+                <div class="text-white/35 text-xs">Head of Ops, Nexora</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card scroll-reveal rounded-2xl p-7">
+            <div class="flex gap-0.5 mb-5 text-amber-400 text-sm">★★★★★</div>
+            <blockquote class="text-white/65 text-sm leading-relaxed mb-6">
+              "I've tried every automation tool out there. FlowAI is the first one that actually works the way I think. The AI builder is a game changer."
+            </blockquote>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-500/20 flex items-center justify-center font-display font-bold text-indigo-400 text-sm shrink-0">MK</div>
+              <div>
+                <div class="font-semibold text-sm">Maya Krishnan</div>
+                <div class="text-white/35 text-xs">CTO, Pulsify</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card scroll-reveal rounded-2xl p-7">
+            <div class="flex gap-0.5 mb-5 text-amber-400 text-sm">★★★★★</div>
+            <blockquote class="text-white/65 text-sm leading-relaxed mb-6">
+              "Our team saves 12+ hours a week with FlowAI. The analytics dashboard alone is worth the subscription. Highly recommend to any team."
+            </blockquote>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/20 flex items-center justify-center font-display font-bold text-amber-400 text-sm shrink-0">SR</div>
+              <div>
+                <div class="font-semibold text-sm">Sam Rivera</div>
+                <div class="text-white/35 text-xs">Product Manager, Arklight</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. CONTACT
+    ============================================================ -->
+    <section id="contact" class="dark-section py-28 border-t border-white/5" aria-label="Contact">
+      <div class="max-w-2xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold">Get In Touch</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">Start your free trial</h2>
+          <p class="text-white/50 max-w-md mx-auto">No credit card required. We'll get you set up with a personalized demo or onboarding call.</p>
+        </div>
+
+        <form id="contact-form" novalidate class="flex flex-col gap-5" aria-label="Contact form">
+          <div>
+            <label for="name" class="block text-sm text-white/60 mb-1.5">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jordan Lee" autocomplete="name" class="form-input w-full rounded-xl px-4 py-3.5 text-sm" />
+            <p class="error-msg hidden mt-1.5 text-xs text-red-400" aria-live="polite">Please enter your name.</p>
+          </div>
+          <div>
+            <label for="email" class="block text-sm text-white/60 mb-1.5">Work Email</label>
+            <input type="email" id="email" name="email" placeholder="jordan@company.com" autocomplete="email" class="form-input w-full rounded-xl px-4 py-3.5 text-sm" />
+            <p class="error-msg hidden mt-1.5 text-xs text-red-400" aria-live="polite">Please enter a valid email address.</p>
+          </div>
+          <div>
+            <label for="message" class="block text-sm text-white/60 mb-1.5">Message <span class="text-white/25">(optional)</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your team and what you'd like to automate..." class="form-input w-full rounded-xl px-4 py-3.5 text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-primary font-semibold px-8 py-4 rounded-2xl text-white text-base w-full flex items-center justify-center gap-2">
+            <span id="btn-text">Start Free Trial →</span>
+            <svg id="btn-loader" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 11-8 8z"/>
+            </svg>
+          </button>
+          <div id="success-msg" class="hidden text-center py-4 px-5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+            🎉 Thanks! We'll be in touch within 24 hours.
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="border-t border-white/5 py-10 dark-section">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/30">
+      <div class="font-display font-bold text-base text-white/60">Flow<span class="gradient-text">AI</span></div>
+      <p>© 2025 FlowAI Inc. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#" class="hover:text-white/60 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-white/60 transition-colors">Terms</a>
+        <a href="#" class="hover:text-white/60 transition-colors">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── Mobile menu toggle ────────────────────────────────────────
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen   = document.getElementById('icon-open');
+    const iconClose  = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // ── Smooth scrolling (extra safety for older browsers) ────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── Scroll-reveal observer ────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger children slightly
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 60);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ── Form validation & submit ──────────────────────────────────
+    const form       = document.getElementById('contact-form');
+    const btnText    = document.getElementById('btn-text');
+    const btnLoader  = document.getElementById('btn-loader');
+    const successMsg = document.getElementById('success-msg');
+
+    function setError(input, show) {
+      const msg = input.parentElement.querySelector('.error-msg');
+      if (msg) msg.classList.toggle('hidden', !show);
+      input.style.borderColor = show ? 'rgba(248,113,113,0.6)' : '';
+      if (!show) input.style.borderColor = '';
+    }
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+
+    // Clear errors on input
+    ['name', 'email'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function () {
+        setError(this, false);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nameInput  = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      let valid = true;
+
+      if (!nameInput.value.trim()) { setError(nameInput, true); valid = false; }
+      else setError(nameInput, false);
+
+      if (!isValidEmail(emailInput.value.trim())) { setError(emailInput, true); valid = false; }
+      else setError(emailInput, false);
+
+      if (!valid) return;
+
+      // Simulate async submit
+      const submitBtn = form.querySelector('button[type="submit"]');
+      btnText.textContent = 'Sending…';
+      btnLoader.classList.remove('hidden');
+      submitBtn.disabled = true;
+      successMsg.classList.add('hidden');
+
+      await new Promise(r => setTimeout(r, 1500));
+
+      btnLoader.classList.add('hidden');
+      btnText.textContent = 'Start Free Trial →';
+      submitBtn.disabled = false;
+      successMsg.classList.remove('hidden');
+      form.reset();
+
+      setTimeout(() => successMsg.classList.add('hidden'), 7000);
+    });
+  </script>
+
+</body>
+</html>
